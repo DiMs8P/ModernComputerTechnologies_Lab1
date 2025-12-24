@@ -1,0 +1,221 @@
+\section{Исследование}
+Параметры исходной области для исследований:
+\par
+$x \in \left[0, 4500\right]$ ,\par
+$y \in \left[-3000, 3000\right]$ ,\par
+$z \in \left[-1500, 0\right]$ ,\par
+$9 \times 6 -$ 54 ячейки,\par
+\par
+Система наблюдений представляла собой профиль, содержащий 1800 приемников, расставленных
+равномерно при  $x \in \left[-8000, 10000\right]$. На рисунке \ref{fig:1} показаны объекты, использованные для тестов. 
+\begin{figure}[h!]
+	\centering
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/first\_object}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/second\_object}
+	\end{subfigure}
+	\caption{-- Истинная форма объектов тестирования}
+	\label{fig:1}
+\end{figure}
+
+Для исследования были выбраны следующие параметры модели:
+\par
+$learning\_rate = \left[10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}, 10^{-6}\right]$,  \par
+$batch\_size = \left[32, 64, 256, 512, 1000\right]$,  \par
+$epochs = \left[100, 250, 500, 1000, 2500\right]$,  \par
+$shuffle = \left[True, False\right]$.
+\par
+Для определения лучшей комбинации этих гиперпараметров использовался GridSearch, то есть перебор всех комбинаций этих параметров и запуск моделей с ними. Во время исследования сохранялись модели с наилучшими результатами и логи для каждого запуска. Каждая модель запускалась на определенном seed и два раза, для более точных результатов. В таблице \ref{tab:1} приведены топ-5 моделей, отсортированных по возрастанию val\_loss. 
+\begin{table}[H]
+	\centering
+	\caption{-- Гиперпараметры топ-5 моделей в результате исследования}
+	\label{tab:1}
+	\begin{tabular}{|c|c|c|c|c|c|c|}
+		\hline
+		№ & model\_index & adam\_learning\_rate & batch\_size & epochs & shuffle & val\_loss \\ \hline
+		1 & 106 & 1e-4 & 32 & 1000 & True & 0.078\\ \hline
+		2 & 102 & 1e-4 & 32 & 250 & True & 0.093 \\ \hline
+		3 & 108 & 1e-4 & 32 & 2500 & True & 0.095 \\ \hline
+		4 & 112 & 1e-4 & 64 & 250 & True & 0.100 \\ \hline
+		5 & 100 & 1e-4 & 32 & 100 & True & 0.102 \\
+		\hline
+	\end{tabular}
+\end{table}
+На рисунках \ref{fig:2}, \ref{fig:3} и \ref{fig:4} показаны графики кривых loss и val\_loss для этих моделей.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_1\_model}
+		\vspace{+1mm}
+	\end{subfigure}
+
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_2\_model}
+	\end{subfigure}
+		\caption{-- Результаты обучения топ-1 и топ-2 модели}
+	\label{fig:2}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_3\_model}
+		\vspace{+1mm}
+	\end{subfigure}
+	\begin{subfigure}{0.7\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_4\_model}
+	\end{subfigure}
+	\caption{-- Результаты обучения топ-3 и топ-4 модели}
+	\vspace{-12mm}
+	\label{fig:3}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/top\_5\_model}
+	\caption{-- Результаты обучения топ-5 модели}
+	\label{fig:4}
+\end{figure}
+На рисунке \ref{fig:5} показана зависимость adam\_learning\_rate и best\_val\_loss. Самым оптимальным значением получилось $10^{-4}$, так как у него наименьшие значения best\_val\_loss. Самые худшие варианты это крайние, у $10^{-6}$ огромный разброс, а у $10^{-2}$ просто высокие значения.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/adam\_learning\_rate\_vs\_best\_val\_loss}
+	\caption{-- Зависимость adam\_learning\_rate и best\_val\_loss}
+	\label{fig:5}
+\end{figure}
+На рисунке \ref{fig:6} показана зависимость adam\_learning\_rate и RMSE. Здесь ситуация практически аналогична рисунку \ref{fig:5} - лучшим значением является $10^{-4}$, однако $10^{-3}$ показало близкие результаты.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/adam\_learning\_rate\_vs\_RMSE}
+	\caption{-- Зависимость adam\_learning\_rate и RMSE}
+	\label{fig:6}
+\end{figure}
+На рисунке \ref{fig:7} показана зависимость adam\_learning\_rate и batch\_size от best\_val\_loss. Лучшими значениями у batch\_size являются 32 и 64, а у adam\_learn\par \noindent ing\_rate: $10^{-4}$ и $10^{-3}$. На месте пересечения этих значений наименьшие значения best\_val\_loss.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/adam\_learning\_rate\_and\_batch\_size\_vs\_best\_val\_loss}
+	\caption{-- Зависимость adam\_learning\_rate и batch\_size от best\_val\_loss}
+	\label{fig:7}
+\end{figure}
+На рисунке \ref{fig:8} показана зависимость adam\_learning\_rate и batch\_size от RMSE. Ситуация полностью идентична зависимости от best\_val\_loss.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/adam\_learning\_rate\_and\_batch\_size\_vs\_RMSE}
+	\caption{-- Зависимость adam\_learning\_rate и batch\_size от RMSE}
+	\label{fig:8}
+\end{figure}
+На рисунке \ref{fig:9} показана зависимость batch\_size и best\_val\_loss. Лучшими значениями явлются 32 и 64. При больших значениях, несмотря на низкие минимумы, сильно возрастает диапазон принимаемых значений. Это связано с маленьким размером датасета, из-за чего в один батч попадает слишком много данных и градиент получается чрезмерно сглаженным.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/batch\_size\_vs\_best\_val\_loss}
+	\caption{-- Зависимость batch\_size и best\_val\_loss}
+	\label{fig:9}
+\end{figure}
+На рисунке \ref{fig:10} показана зависимость batch\_size и RMSE. Ситуация полностью идентична зависимости от best\_val\_loss.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/batch\_size\_vs\_RMSE}
+	\caption{-- Зависимость batch\_size и RMSE}
+	\label{fig:10}
+\end{figure}
+На рисунке \ref{fig:11} показана зависимость best\_val\_loss и RMSE. Исходя из графика видна зависимость, чем меньше best\_val\_loss, тем меньше RMSE.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/best\_val\_loss\_vs\_RMSE}
+	\caption{-- Зависимость best\_val\_loss и RMSE}
+	\label{fig:11}
+\end{figure}
+На рисунке \ref{fig:12} показана зависимость epochs и best\_val\_loss. Здесь чем больше количество epochs, тем меньше значения и разброс best\_val\_loss.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{./images/epochs\_vs\_best\_val\_loss}
+	\caption{-- Зависимость epochs и best\_val\_loss}
+	\label{fig:12}
+\end{figure}
+На рисунке \ref{fig:13} показана зависимость epochs и RMSE. Ситуация полностью идентична зависимости от best\_val\_loss.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.71\textwidth]{./images/epochs\_vs\_RMSE}
+	\caption{-- Зависимость epochs и RMSE}
+	\label{fig:13}
+\end{figure}
+Далее каждая модель из таблицы \ref{tab:1} была загружена и запущена на тестовых данных для объектов с рисунка \ref{fig:1}. Исходя из результатов видно, что модели научились определять расположение объекта, но точную форму восстанавливать нет.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.55\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_1\_model\_first\_object}
+		\vspace{+1mm}
+	\end{subfigure}
+	\begin{subfigure}{0.55\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_1\_model\_second\_object}
+	\end{subfigure}
+	\caption{-- Предсказание от топ-1 модели}
+	\label{fig:14}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.55\textwidth}
+		\vspace{-10mm}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_2\_model\_first\_object}
+		\vspace{+1mm}
+	\end{subfigure}
+	\begin{subfigure}{0.55\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_2\_model\_second\_object}
+	\end{subfigure}
+	\caption{-- Предсказание от топ-2 модели}
+	\label{fig:15}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.55\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_3\_model\_first\_object}
+		\vspace{+1mm}
+	\end{subfigure}
+	\begin{subfigure}{0.6\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_3\_model\_second\_object}
+	\end{subfigure}
+	\caption{-- Предсказание от топ-3 модели}
+	\label{fig:16}
+\end{figure}
+\begin{figure}[H]
+	\vspace{-10mm}
+	\centering
+	\begin{subfigure}{0.6\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_4\_model\_first\_object}
+		\vspace{+1mm}
+	\end{subfigure}
+	\begin{subfigure}{0.6\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_4\_model\_second\_object}
+	\end{subfigure}
+	\caption{-- Предсказание от топ-4 модели}
+	\label{fig:17}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.8\textwidth}
+		\centering
+		\includegraphics[width=1\textwidth]{./images/top\_5\_model\_first\_object}
+		\vspace{+1mm}
+	\end{subfigure}
+	\begin{subfigure}{0.8\textwidth}
+		\centering
+		\includegraphics[width=0.98\textwidth]{./images/top\_5\_model\_second\_object}
+	\end{subfigure}
+	\caption{-- Предсказание от топ-5 модели}
+	\label{fig:18}
+\end{figure}

@@ -1,0 +1,17 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{Введение}{3}{Doc-Start}%
+\contentsline {section}{\numberline {1}Теоретическая часть}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Обратная задача}{4}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Описание задачи}{4}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Описание входных и выходных данных}{6}{subsubsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.2}Нейронная сеть}{7}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Генерация датасета}{7}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Структура нейронной сети}{8}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Оптимизатор}{8}{subsubsection.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.2.4}Функция потерь}{8}{subsubsection.1.2.4}%
+\contentsline {subsubsection}{\numberline {1.2.5}Метрика}{9}{subsubsection.1.2.5}%
+\contentsline {subsubsection}{\numberline {1.2.6}Обратные вызовы}{9}{subsubsection.1.2.6}%
+\contentsline {subsubsection}{\numberline {1.2.7}Обучение модели}{9}{subsubsection.1.2.7}%
+\contentsline {section}{\numberline {2}Исследование}{10}{section.2}%
+\contentsline {section}{\numberline {3}Заключение}{22}{section.3}%
+\contentsline {section}{Приложение A. Текст программы нейронной сети}{23}{section.3}%
