@@ -82,18 +82,38 @@ def restore_json_summary_file(run_json_dir, out_dir):
 def plot_effect_of_learning_rate_on_RMSE(df):
     plt.figure(figsize=(6,4))
     lr_stats = df.groupby('adam_learning_rate')['test_rmse'].agg(['mean','std']).reset_index().sort_values('adam_learning_rate')
-    plt.errorbar(lr_stats['adam_learning_rate'], lr_stats['mean'], yerr=lr_stats['std'], marker='o', linestyle='-')
+    plt.errorbar(
+        lr_stats['adam_learning_rate'],
+        lr_stats['mean'],
+        yerr=lr_stats['std'],
+        marker='o',
+        linestyle='-',
+        color='blue',
+        ecolor='blue',
+        elinewidth=0
+    )
+    plt.grid(True, linestyle='--', alpha=0.5)
     plt.xscale('log')
-    plt.xlabel('adam_learning_rate')
+    plt.xlabel('learning_rate')
     plt.ylabel('RMSE')
-    plt.title('Влияние adam_learning_rate на RMSE')
+    plt.title('Влияние learning_rate на RMSE')
     plt.tight_layout()
     plt.show()
 
 def plot_effect_of_batch_size_on_RMSE(df):
     plt.figure(figsize=(6,4))
     lr_stats = df.groupby('batch_size')['test_rmse'].agg(['mean','std']).reset_index().sort_values('batch_size')
-    plt.errorbar(lr_stats['batch_size'], lr_stats['mean'], yerr=lr_stats['std'], marker='o', linestyle='-')
+    plt.errorbar(
+        lr_stats['batch_size'],
+        lr_stats['mean'],
+        yerr=lr_stats['std'],
+        marker='o',
+        linestyle='-',
+        color='blue',
+        ecolor='blue',
+        elinewidth=0
+    )
+    plt.grid(True, linestyle='--', alpha=0.5)
     plt.xticks(lr_stats['batch_size'])
     plt.xlabel('batch_size')
     plt.ylabel('RMSE')
@@ -104,7 +124,17 @@ def plot_effect_of_batch_size_on_RMSE(df):
 def plot_effect_of_epochs_on_RMSE(df):
     plt.figure(figsize=(6,4))
     lr_stats = df.groupby('epochs_cfg')['test_rmse'].agg(['mean','std']).reset_index().sort_values('epochs_cfg')
-    plt.errorbar(lr_stats['epochs_cfg'], lr_stats['mean'], yerr=lr_stats['std'], marker='o', linestyle='-')
+    plt.errorbar(
+        lr_stats['epochs_cfg'],
+        lr_stats['mean'],
+        yerr=lr_stats['std'],
+        marker='o',
+        linestyle='-',
+        color='blue',
+        ecolor='blue',
+        elinewidth=0
+    )
+    plt.grid(True, linestyle='--', alpha=0.5)
     plt.xticks(lr_stats['epochs_cfg'])
     plt.xlabel('epochs')
     plt.ylabel('RMSE')
@@ -115,18 +145,38 @@ def plot_effect_of_epochs_on_RMSE(df):
 def plot_effect_of_learning_rate_on_vall_loss(df):
     plt.figure(figsize=(6,4))
     lr_stats = df.groupby('adam_learning_rate')['best_val_loss'].agg(['mean','std']).reset_index().sort_values('adam_learning_rate')
-    plt.errorbar(lr_stats['adam_learning_rate'], lr_stats['mean'], yerr=lr_stats['std'], marker='o', linestyle='-')
+    plt.errorbar(
+        lr_stats['adam_learning_rate'],
+        lr_stats['mean'],
+        yerr=lr_stats['std'],
+        marker='o',
+        linestyle='-',
+        color='blue',
+        ecolor='blue',
+        elinewidth=0
+    )
+    plt.grid(True, linestyle='--', alpha=0.5)
     plt.xscale('log')
-    plt.xlabel('adam_learning_rate')
+    plt.xlabel('learning_rate')
     plt.ylabel('best_val_loss')
-    plt.title('Влияние adam_learning_rate на best_val_loss')
+    plt.title('Влияние learning_rate на best_val_loss')
     plt.tight_layout()
     plt.show()
 
 def plot_effect_of_batch_size_on_vall_loss(df):
     plt.figure(figsize=(6,4))
     lr_stats = df.groupby('batch_size')['best_val_loss'].agg(['mean','std']).reset_index().sort_values('batch_size')
-    plt.errorbar(lr_stats['batch_size'], lr_stats['mean'], yerr=lr_stats['std'], marker='o', linestyle='-')
+    plt.errorbar(
+        lr_stats['batch_size'],
+        lr_stats['mean'],
+        yerr=lr_stats['std'],
+        marker='o',
+        linestyle='-',
+        color='blue',
+        ecolor='blue',
+        elinewidth=0
+    )
+    plt.grid(True, linestyle='--', alpha=0.5)
     plt.xticks(lr_stats['batch_size'])
     plt.xlabel('batch_size')
     plt.ylabel('best_val_loss')
@@ -136,34 +186,93 @@ def plot_effect_of_batch_size_on_vall_loss(df):
 
 def plot_effect_of_epochs_on_vall_loss(df):
     plt.figure(figsize=(6,4))
-    lr_stats = df.groupby('epochs_cfg')['best_val_loss'].agg(['mean','std']).reset_index().sort_values('epochs_cfg')
-    plt.errorbar(lr_stats['epochs_cfg'], lr_stats['mean'], yerr=lr_stats['std'], marker='o', linestyle='-')
+
+    lr_stats = (
+        df.groupby('epochs_cfg')['best_val_loss']
+          .agg(['mean','std'])
+          .reset_index()
+          .sort_values('epochs_cfg')
+    )
+
+    plt.errorbar(
+        lr_stats['epochs_cfg'],
+        lr_stats['mean'],
+        yerr=lr_stats['std'],
+        marker='o',
+        linestyle='-',
+        color='blue',
+        ecolor='blue',
+        elinewidth=0
+    )
+
+    plt.grid(True, linestyle='--', alpha=0.5)
     plt.xticks(lr_stats['epochs_cfg'])
+
     plt.xlabel('epochs')
     plt.ylabel('best_val_loss')
     plt.title('Влияние epochs на best_val_loss')
+
     plt.tight_layout()
     plt.show()
 
 def plot_effect_of_adam_learning_rate_and_batch_size_on_RMSE(df):
-    pivot = df.groupby(['adam_learning_rate','batch_size'])['test_rmse'].mean().reset_index()
-    pivot_table = pivot.pivot(index='adam_learning_rate', columns='batch_size', values='test_rmse')
-    plt.figure(figsize=(10,6))
-    sns.heatmap(pivot_table, annot=True, fmt=".3f", cmap='viridis')
+    pivot = (
+        df.groupby(['adam_learning_rate', 'batch_size'])['test_rmse']
+        .mean()
+        .reset_index()
+    )
+    table = pivot.pivot(
+        index='adam_learning_rate',
+        columns='batch_size',
+        values='test_rmse'
+    )
+
+    plt.figure(figsize=(11, 7))
+    sns.set_theme(style='white')
+
+    sns.heatmap(
+        table,
+        annot=True,
+        fmt='.2f',
+        cmap='magma',
+        linewidths=0.4,
+        linecolor='gray'
+    )
+
     plt.xlabel('batch_size')
-    plt.ylabel('adam_learning_rate')
-    plt.title('Одновременное влияние adam_learning_rate и batch_size на RMSE')
+    plt.ylabel('learning_rate')
+    plt.title('Влияние batch_size и learning_rate на RMSE')
     plt.tight_layout()
     plt.show()
 
 def plot_effect_of_adam_learning_rate_and_batch_size_on_best_vall_loss(df):
-    pivot = df.groupby(['adam_learning_rate','batch_size'])['best_val_loss'].mean().reset_index()
-    pivot_table = pivot.pivot(index='adam_learning_rate', columns='batch_size', values='best_val_loss')
-    plt.figure(figsize=(10,6))
-    sns.heatmap(pivot_table, annot=True, fmt=".3f", cmap='viridis')
+    pivot = (
+        df.groupby(['adam_learning_rate', 'batch_size'])['best_val_loss']
+        .mean()
+        .reset_index()
+    )
+
+    table = pivot.pivot(
+        index='adam_learning_rate',
+        columns='batch_size',
+        values='best_val_loss'
+    )
+
+    plt.figure(figsize=(11, 7))
+    sns.set_theme(style='whitegrid')
+
+    sns.heatmap(
+        table,
+        annot=True,
+        fmt='.2f',
+        cmap='rocket',
+        linewidths=0.5,
+        linecolor='white'
+    )
+
     plt.xlabel('batch_size')
-    plt.ylabel('adam_learning_rate')
-    plt.title('Одновременное влияние adam_learning_rate и batch_size на best_val_loss')
+    plt.ylabel('learning_rate')
+    plt.title('Влияние batch_size и learning_rate на best_val_loss')
     plt.tight_layout()
     plt.show()
 
@@ -204,8 +313,8 @@ def plot_learning_curves_for_top_N_models(top_n, df, histories, top_cfg_indexes)
             plt.plot(range(1, len(loss)+1), loss, label='loss')
         if val_loss:
             plt.plot(range(1, len(val_loss)+1), val_loss, label='val_loss')
-        plt.xlabel('Epoch')
-        plt.ylabel('Loss')
+        plt.xlabel('epoch')
+        plt.ylabel('val_loss')
         plt.title(f'Результаты обучения модели (run={run_id})')
         plt.legend()
         plt.grid(alpha=0.3)
